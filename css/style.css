@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #333333;
+}
+
+/* Full-screen coloured wrapper (fills any letterbox space) */
+.slide-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+}
+.slide-wrap.bg-cover  { background-color: #faf7f0; }
+.slide-wrap.bg-about  { background-color: #6c8136; }
+.slide-wrap.bg-home   { background-color: #a1867f; }
+.slide-wrap.bg-alevel { background-color: #92816f; }
+.slide-wrap.bg-photo  { background-color: #412d22; }
+.slide-wrap.bg-work   { background-color: #60568a; }
+
+/* 16:9 frame: image never stretches or crops */
+.slide-stage {
+  position: relative;
+  width: min(100vw, 177.7778vh);
+  aspect-ratio: 16 / 9;
+  flex-shrink: 0;
+}
+.slide-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Transparent clickable areas over the existing text/tiles */
+.hotspot {
+  position: absolute;
+  display: block;
+  background-color: rgba(255, 255, 255, 0);
+  cursor: pointer;
+  border-radius: 6px;
+  transition-property: background-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+.hotspot:hover { background-color: rgba(255, 255, 255, 0.16); }
+
+/* Cover page */
+.hotspot.hs-about   { left: 82.3%; top: 48.6%; width: 8.6%;  height: 5.2%; }
+.hotspot.hs-home    { left: 84%;   top: 56.6%; width: 5.2%;  height: 5.2%; }
+.hotspot.hs-contact { left: 82%;   top: 64.6%; width: 9.2%;  height: 5.2%; }
+
+/* Home page project tiles */
+.hotspot.hs-p1 { left: 2.5%;  top: 35.3%; width: 22.9%; height: 49%;   }
+.hotspot.hs-p2 { left: 27.1%; top: 8.5%;  width: 22.2%; height: 47.5%; }
+.hotspot.hs-p3 { left: 51%;   top: 44.7%; width: 22.1%; height: 47.4%; }
+.hotspot.hs-p4 { left: 74.6%; top: 4.8%;  width: 22.3%; height: 47.3%; }
+
+/* Back button */
+.back-btn {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 10;
+  padding: 8px 14px;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #333333;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 999px;
+  transition-property: background-color;
+  transition-duration: 200ms;
+  transition-timing-function: ease;
+}
+.back-btn:hover { background-color: rgba(255, 255, 255, 1); }
